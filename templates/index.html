@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShardsCrypt</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+  <!-- ══════════════ SVG ICON SPRITE ══════════════ -->
+  <svg style="display:none;" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Folder icon -->
+      <symbol id="icon-folder" viewBox="0 0 24 24">
+        <path
+          d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z" />
+      </symbol>
+      <!-- Layers / Shards icon -->
+      <symbol id="icon-shards" viewBox="0 0 24 24">
+        <path
+          d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+        <path d="m22 12.5-9.17 4.16a2 2 0 0 1-1.66 0L2 12.5" />
+        <path d="m22 17.5-9.17 4.16a2 2 0 0 1-1.66 0L2 17.5" />
+      </symbol>
+      <!-- Wrench / Tools icon -->
+      <symbol id="icon-tool" viewBox="0 0 24 24">
+        <path
+          d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+      </symbol>
+      <!-- Dices icon -->
+      <symbol id="icon-dices" viewBox="0 0 24 24">
+        <rect width="12" height="12" x="2" y="10" rx="2" ry="2" />
+        <path d="m17.92 14 3.5-3.5a2.41 2.41 0 0 0 0-3.41l-4.51-4.51a2.41 2.41 0 0 0-3.41 0L10 6.08" />
+        <path d="M6 14h.01" />
+        <path d="M10 18h.01" />
+        <path d="M14 6h.01" />
+        <path d="M18 10h.01" />
+      </symbol>
+      <!-- Copy / Clipboard icon -->
+      <symbol id="icon-copy" viewBox="0 0 24 24">
+        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </symbol>
+      <!-- Checkmark icon -->
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12" />
+      </symbol>
+      <!-- Sparkles / Magic icon -->
+      <symbol id="icon-sparkles" viewBox="0 0 24 24">
+        <path
+          d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3z" />
+        <path d="M5 3v4" />
+        <path d="M3 5h4" />
+        <path d="M19 17v4" />
+        <path d="M17 19h4" />
+      </symbol>
+      <!-- Lock icon -->
+      <symbol id="icon-lock" viewBox="0 0 24 24">
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+      </symbol>
+      <!-- Unlock icon -->
+      <symbol id="icon-unlock" viewBox="0 0 24 24">
+        <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+        <path d="M7 11V7a5 5 0 0 1 9.9-1" />
+      </symbol>
+      <!-- Refresh / Gear icon -->
+      <symbol id="icon-refresh" viewBox="0 0 24 24">
+        <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+        <path d="M3 3v5h5" />
+        <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+        <path d="M16 16h5v5" />
+      </symbol>
+      <!-- File icon -->
+      <symbol id="icon-file" viewBox="0 0 24 24">
+        <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+        <polyline points="14 2 14 8 20 8" />
+      </symbol>
+      <!-- Alert / Warning icon -->
+      <symbol id="icon-alert" viewBox="0 0 24 24">
+        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+      </symbol>
+      <!-- GitHub icon -->
+      <symbol id="icon-github" viewBox="0 0 24 24">
+        <path
+          d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+        <path d="M9 18c-4.51 2-5-2-7-2" />
+      </symbol>
+      <!-- Mail icon -->
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect width="20" height="16" x="2" y="4" rx="2" />
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+      </symbol>
+      <!-- Scale / Balance / Legal icon -->
+      <symbol id="icon-scale" viewBox="0 0 24 24">
+        <path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+        <path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" />
+        <path d="M7 21h10" />
+        <path d="M12 3v18" />
+        <path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" />
+      </symbol>
+      <!-- Award / Ribbon icon -->
+      <symbol id="icon-award" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="6" />
+        <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="app">
+
+    <!-- ══════════════ TOP BAR ══════════════ -->
+    <div class="topbar">
+      <span class="brand">⬡ ShardsCrypt</span>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" data-tab="protect" aria-selected="true">Protect</button>
+        <button class="tab-btn" role="tab" data-tab="recover" aria-selected="false">Recover</button>
+        <button class="tab-btn" role="tab" data-tab="repair" aria-selected="false">Repair</button>
+        <button class="tab-btn" role="tab" data-tab="knowledge" aria-selected="false">Knowledge</button>
+        <button class="tab-btn" role="tab" data-tab="about" aria-selected="false">About</button>
+        <button class="tab-btn" role="tab" data-tab="credits" aria-selected="false">Credits</button>
+        <button class="tab-btn" role="tab" data-tab="contacts" aria-selected="false">Contacts</button>
+      </nav>
+    </div>
+
+    <!-- ══════════════ FLASH MESSAGES ══════════════ -->
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="flash-area">
+      <div class="flash">
+        {% for m in messages %}<p>{{ m }}</p>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% endwith %}
+
+    <!-- ══════════════ TAB PANELS ══════════════ -->
+    <div class="tab-panels">
+
+      <!-- ───────────── PROTECT ───────────── -->
+      <section class="tab-panel active" id="tab-protect" role="tabpanel">
+        <div class="content">
+
+          <div class="panel">
+            <h2>Protect a file</h2>
+            <p class="panel-intro">
+              Your file is encrypted on this machine with AES-256-GCM, then split into
+              <em>m = k + parity</em> fragment files. Any <em>k</em> of them are enough
+              to reconstruct the original — you can scatter the rest across drives,
+              cloud accounts, or friends.
+            </p>
+
+            <form action="/encode" method="post" enctype="multipart/form-data">
+
+              <!-- File drop zone -->
+              <div class="field">
+                <span class="field-label">File to protect</span>
+                <div class="dropzone" id="dz-protect" tabindex="0" role="button"
+                  aria-label="Drop a file here or click to browse">
+                  <input type="file" name="file" id="file-protect" required aria-hidden="true">
+                  <span class="dz-icon"><svg class="icon">
+                      <use href="#icon-folder" />
+                    </svg></span>
+                  <div class="dz-label">
+                    <strong>Drop a file here</strong> or click to browse
+                  </div>
+                  <div class="dz-name" id="dz-protect-name"></div>
+                </div>
+              </div>
+
+              <!-- Passwords & Secure Generator -->
+              <div class="field" style="margin-bottom:0.2rem;">
+                <div
+                  style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
+                  <span class="field-label" style="margin:0;">Vault Password</span>
+                  <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                    <button type="button" class="btn-ghost" id="btn-gen-pass"
+                      style="padding:0.35rem 0.65rem; font-size:0.8rem;">
+                      <svg class="icon">
+                        <use href="#icon-dices" />
+                      </svg> Generate Passphrase
+                    </button>
+                    <button type="button" class="btn-ghost" id="btn-copy-pass"
+                      style="padding:0.35rem 0.65rem; font-size:0.8rem;" title="Copy to clipboard">
+                      <svg class="icon">
+                        <use href="#icon-copy" />
+                      </svg> Copy
+                    </button>
+                    <button type="button" class="btn-ghost" id="btn-autofill-pass"
+                      style="padding:0.35rem 0.65rem; font-size:0.8rem;" title="Autofill password & confirm fields">
+                      <svg class="icon">
+                        <use href="#icon-sparkles" />
+                      </svg> Autofill
+                    </button>
+                  </div>
+                </div>
+                <div id="gen-pass-display"
+                  style="display:none; background:var(--bg); border:1px solid var(--line); border-radius:6px; padding:0.6rem 0.8rem; margin-bottom:0.75rem;">
+                  <div
+                    style="font-size:0.78rem; color:var(--ink-dim); margin-bottom:0.25rem; display:flex; justify-content:space-between;">
+                    <span>Cryptographically Secure Passphrase (CSPRNG + Diceware Wordlist):</span>
+                    <span id="gen-pass-entropy" style="color:var(--accent);">~103 bits entropy</span>
+                  </div>
+                  <div id="gen-pass-text"
+                    style="font-family:var(--mono); font-size:0.92rem; color:var(--accent); word-break:break-all; user-select:all;">
+                  </div>
+                </div>
+              </div>
+
+              <div class="row-2">
+                <div class="field">
+                  <label class="field-label" for="pw-protect">Password</label>
+                  <input type="password" id="pw-protect" name="password" required autocomplete="new-password"
+                    placeholder="••••••••">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="pw-confirm">Confirm password</label>
+                  <input type="password" id="pw-confirm" name="confirm_password" required autocomplete="new-password"
+                    placeholder="••••••••">
+                </div>
+              </div>
+
+              <!-- k / parity -->
+              <div class="row-2">
+                <div class="field">
+                  <label class="field-label" for="k-val">Fragments needed to recover (k)</label>
+                  <input type="number" id="k-val" name="k" value="12" min="1" max="250">
+                </div>
+                <div class="field">
+                  <label class="field-label" for="parity-val">Extra fragments you can lose (parity)</label>
+                  <input type="number" id="parity-val" name="parity" value="4" min="0" max="250">
+                </div>
+              </div>
+
+              <!-- live summary -->
+              <p class="hint" id="shard-summary">
+                With k=12 and parity=4 you get <strong>16</strong> fragment files.
+                Any <strong>12</strong> of them rebuild the original. Storage overhead: <strong>×1.33</strong>.
+              </p>
+
+              <!-- Destination Folder -->
+              <div class="field">
+                <span class="field-label">Save shards to folder (optional)</span>
+                <div class="row" style="gap:0.5rem; align-items:center;">
+                  <input type="text" name="dest_folder" id="dest-folder-input"
+                    placeholder="Leave empty for zip download, or select a folder..." style="flex:1;">
+                  <button type="button" class="btn-ghost" id="dest-browse-btn" style="white-space:nowrap;">
+                    <svg class="icon">
+                      <use href="#icon-folder" />
+                    </svg> Browse...
+                  </button>
+                </div>
+                <span class="hint" style="margin-top:0.3rem">
+                  If specified, Python will save each <code>.shard</code> file directly into this folder on your
+                  computer. If left empty, a zip file will download.
+                </span>
+              </div>
+
+              <button type="submit" class="btn"><svg class="icon">
+                  <use href="#icon-lock" />
+                </svg> Encrypt &amp; split</button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ───────────── RECOVER ───────────── -->
+      <section class="tab-panel" id="tab-recover" role="tabpanel">
+        <div class="content">
+
+          <div class="panel">
+            <h2>Recover a file</h2>
+            <p class="panel-intro">
+              Upload at least <em>k</em> of your fragment files together with the
+              password you used when protecting the file. Order doesn't matter.
+            </p>
+
+            <form action="/decode" method="post" enctype="multipart/form-data">
+
+              <div class="field">
+                <span class="field-label">Fragment files (pick at least k)</span>
+                <div class="dropzone" id="dz-recover" tabindex="0" role="button"
+                  aria-label="Drop fragment files here or click to browse">
+                  <input type="file" name="fragments" id="file-recover" multiple required aria-hidden="true">
+                  <span class="dz-icon"><svg class="icon">
+                      <use href="#icon-shards" />
+                    </svg></span>
+                  <div class="dz-label">
+                    <strong>Drop fragment files here</strong> or click to browse
+                  </div>
+                  <div class="dz-name" id="dz-recover-name"></div>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field-label" for="pw-recover">Password</label>
+                <input type="password" id="pw-recover" name="password" required placeholder="••••••••">
+              </div>
+
+              <button type="submit" class="btn"><svg class="icon">
+                  <use href="#icon-unlock" />
+                </svg> Reconstruct original</button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ───────────── REPAIR ───────────── -->
+      <section class="tab-panel" id="tab-repair" role="tabpanel">
+        <div class="content">
+
+          <div class="panel">
+            <h2>Repair lost fragments</h2>
+            <p class="panel-intro">
+              If you lost some shards but still have at least <em>k</em>, upload
+              what you have and ShardsCrypt will regenerate the missing ones —
+              no password required (erasure coding is symmetric).
+            </p>
+
+            <form action="/repair" method="post" enctype="multipart/form-data">
+
+              <div class="field">
+                <span class="field-label">Fragment files you still have (at least k)</span>
+                <div class="dropzone" id="dz-repair" tabindex="0" role="button"
+                  aria-label="Drop fragment files here or click to browse">
+                  <input type="file" name="fragments" id="file-repair" multiple required aria-hidden="true">
+                  <span class="dz-icon"><svg class="icon">
+                      <use href="#icon-tool" />
+                    </svg></span>
+                  <div class="dz-label">
+                    <strong>Drop fragment files here</strong> or click to browse
+                  </div>
+                  <div class="dz-name" id="dz-repair-name"></div>
+                </div>
+              </div>
+
+              <!-- Auto-detect toggle -->
+              <div class="repair-mode">
+                <label class="toggle-label">
+                  <span class="toggle-switch">
+                    <input type="checkbox" id="auto-detect-toggle" checked>
+                    <span class="toggle-track"></span>
+                  </span>
+                  Auto-detect missing fragments
+                </label>
+                <button type="button" class="btn-ghost" id="manual-toggle-btn" style="margin-left:auto">Manual</button>
+              </div>
+              <p class="hint" id="repair-mode-hint">
+                The server will compare the uploaded shard indexes against
+                the full set and automatically figure out which are missing.
+              </p>
+
+              <!-- Hidden field — set to "1" in auto mode -->
+              <input type="hidden" name="auto_detect" id="auto-detect-hidden" value="1">
+
+              <!-- Manual fields (hidden by default) -->
+              <div id="manual-fields">
+                <div class="field">
+                  <label class="field-label" for="missing-indexes">
+                    Fragment numbers to regenerate (comma-separated)
+                  </label>
+                  <input type="text" id="missing-indexes" name="missing_indexes" placeholder="e.g. 3,7,12">
+                </div>
+              </div>
+
+              <button type="submit" class="btn"><svg class="icon">
+                  <use href="#icon-refresh" />
+                </svg> Regenerate missing shards</button>
+            </form>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ───────────── KNOWLEDGE ───────────── -->
+      <section class="tab-panel" id="tab-knowledge" role="tabpanel">
+        <div class="content">
+
+          <details class="know-panel" open>
+            <summary>What is Erasure Coding?</summary>
+            <div class="know-body">
+              <p>
+                Erasure coding is a technique from information theory that transforms a
+                block of data into <em>m</em> encoded fragments such that any <em>k</em>
+                of them (where k &lt; m) are sufficient to fully reconstruct the original.
+                The extra <em>m − k</em> fragments are called <strong>parity shards</strong>.
+              </p>
+              <p>
+                ShardsCrypt uses <strong>zfec</strong>, a Reed-Solomon based erasure code
+                over GF(2⁸). Unlike simple replication (which copies the entire file),
+                erasure coding distributes the data so that every fragment carries roughly
+                1/k of the information — no single fragment reveals the whole file even
+                without encryption.
+              </p>
+              <p>
+                <strong>Key properties:</strong> exact reconstruction (not approximate),
+                arbitrary fragment loss pattern tolerated up to the parity budget, and
+                O(k·m) encode/decode complexity.
+              </p>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>Fragment (k) and Parity — Tradeoffs</summary>
+            <div class="know-body">
+              <p>
+                Choosing k and parity is a balance between <em>storage overhead</em>,
+                <em>fault tolerance</em>, and <em>decode performance</em>.
+                Overhead = m/k (how many times larger the shard set is than the original).
+              </p>
+              <table class="tradeoff-table">
+                <thead>
+                  <tr>
+                    <th>k + parity (m)</th>
+                    <th>Overhead</th>
+                    <th>Shards you can lose</th>
+                    <th>Best for</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>2 + 1 (3)</td>
+                    <td>×1.5</td>
+                    <td>1</td>
+                    <td>Minimal overhead, light protection</td>
+                  </tr>
+                  <tr>
+                    <td>2 + 2 (4)</td>
+                    <td>×2.0</td>
+                    <td>2</td>
+                    <td>50 % survival rate, 2 storage sites</td>
+                  </tr>
+                  <tr>
+                    <td>3 + 1 (4)</td>
+                    <td>×1.33</td>
+                    <td>1</td>
+                    <td>Low overhead, good for 4 locations</td>
+                  </tr>
+                  <tr>
+                    <td>5 + 3 (8)</td>
+                    <td>×1.6</td>
+                    <td>3</td>
+                    <td>Balanced — 8 devices, lose any 3</td>
+                  </tr>
+                  <tr>
+                    <td>10 + 4 (14)</td>
+                    <td>×1.4</td>
+                    <td>4</td>
+                    <td>Distributed across 14 locations</td>
+                  </tr>
+                  <tr>
+                    <td>12 + 4 (16)</td>
+                    <td>×1.33</td>
+                    <td>4</td>
+                    <td>Default — good balance</td>
+                  </tr>
+                  <tr>
+                    <td>1 + 0 (1)</td>
+                    <td>×1.0</td>
+                    <td>0</td>
+                    <td><svg class="icon" style="color:#f59e0b; vertical-align:-0.15em;">
+                        <use href="#icon-alert" />
+                      </svg> No redundancy — same as a copy</td>
+                  </tr>
+                </tbody>
+              </table>
+              <p>
+                Higher parity costs more storage but tolerates more losses.
+                Higher k means each shard holds less data, but you need more shards to decode.
+                For personal archival, k=3–5 with parity=1–2 is often ideal.
+              </p>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>What is AES-256-GCM?</summary>
+            <div class="know-body">
+              <p>
+                <strong>AES-256-GCM</strong> (Advanced Encryption Standard, 256-bit key,
+                Galois/Counter Mode) is a symmetric authenticated encryption algorithm.
+              </p>
+              <h4>AES-256</h4>
+              <p>
+                AES is a block cipher — it encrypts 128-bit blocks of data using a secret
+                key. With a 256-bit key there are 2²⁵⁶ possible keys; a brute-force search
+                is physically impossible given the energy requirements exceed those of
+                boiling the world's oceans many times over.
+              </p>
+              <h4>GCM (Galois/Counter Mode)</h4>
+              <p>
+                GCM turns the block cipher into a stream cipher and adds a 128-bit
+                <em>authentication tag</em>. This tag detects any tampering: if even a
+                single bit of the ciphertext is flipped, decryption fails rather than
+                returning garbage. This property is called <em>authenticated encryption</em>.
+              </p>
+              <p>
+                ShardsCrypt generates a fresh random 96-bit nonce for each encryption
+                operation, stored in every fragment header.
+              </p>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>What is scrypt? (Key Derivation)</summary>
+            <div class="know-body">
+              <p>
+                <code>scrypt</code> converts your text password into a 256-bit AES key.
+                It is a <em>memory-hard</em> key derivation function — deriving the key
+                requires a large amount of RAM (not just CPU cycles), which makes
+                parallel brute-force attacks on GPUs or ASICs extremely expensive.
+              </p>
+              <h4>Parameters (N, r, p)</h4>
+              <ul>
+                <li><strong>N</strong> (CPU/memory cost): higher = slower and more RAM.</li>
+                <li><strong>r</strong> (block size): scales memory per block.</li>
+                <li><strong>p</strong> (parallelism): allows parallelism within one derivation.</li>
+              </ul>
+              <p>
+                ShardsCrypt uses <code>N=2¹⁸, r=8, p=1</code> (256 MiB RAM, ~1–2 s on a
+                modern CPU). This is intentionally slow — a password-guessing attacker
+                faces the same cost per guess.
+              </p>
+              <h4>Why not SHA-256 or bcrypt?</h4>
+              <p>
+                SHA-256 is a plain hash — extremely fast to compute (billions per second on
+                a GPU). bcrypt is memory-light and GPU-parallelisable. scrypt's large RAM
+                requirement prevents massive GPU parallelism.
+              </p>
+              <p>
+                A fresh random 256-bit <em>salt</em> is stored in every fragment header
+                so that identical passwords on different files produce different keys.
+              </p>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>Two-Tier Metadata Privacy &amp; Anti-Fingerprinting</summary>
+            <div class="know-body">
+              <p>
+                In traditional archives and early versions of ShardsCrypt, metadata (such as original file names,
+                sizes, and plaintext SHA-256 checksums) was stored in unencrypted cleartext headers.
+              </p>
+              <h4>The Plaintext Hash Vulnerability (Solved)</h4>
+              <p>
+                If a plaintext hash is stored in a public header, an adversary holding just one shard can take a known
+                file
+                (such as a leaked contract, government template, or leaked database), compute its SHA-256, and confirm
+                with 100% certainty that your encrypted shard contains that exact file — <strong>without ever guessing
+                  your password</strong>.
+              </p>
+              <h4>ShardsCrypt's Two-Tier Architecture</h4>
+              <p>
+                To eliminate this while retaining password-free shard repair:
+              </p>
+              <ul>
+                <li><strong>Public Header (Safe for Repair):</strong> Contains only non-sensitive structural parameters:
+                  fragment index, \(k\), \(m\), random <code>file_id</code> (UUID), scrypt salt, and base nonce.
+                  No file name, no plaintext hash, and no file size. This allows auto-repair and missing shard
+                  identification
+                  to proceed without ever needing your password.</li>
+                <li><strong>Encrypted Inner Header:</strong> The original file name and exact file length are packed
+                  inside
+                  the AES-256-GCM ciphertext stream. They are fully decrypted and authenticated only after you enter the
+                  correct password.</li>
+                <li><strong>Authentication without Plaintext Hash:</strong> AES-256-GCM's built-in 128-bit GHASH
+                  authentication tag
+                  detects any alteration or bit-flip mathematically during decryption, eliminating the need for an
+                  unencrypted plaintext hash.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>Streaming Chunked Pipeline (Large File Support)</summary>
+            <div class="know-body">
+              <p>
+                Unlike simple in-memory scripts that crash with <code>MemoryError</code> when handling multi-gigabyte
+                files (such as 4K videos or virtual machine disks),
+                ShardsCrypt processes files in <strong>1 MB streaming chunks</strong>.
+              </p>
+              <ul>
+                <li>Each 1 MB block is encrypted with AES-256-GCM using an authenticated sequential nonce counter.</li>
+                <li>The encrypted block is erasure-coded across \(m\) shard output streams directly.</li>
+                <li>Peak memory usage remains minimal (~tens of megabytes) regardless of whether your file is 10 MB or
+                  100 GB.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>Cryptographically Secure Passphrases &amp; Wordlists</summary>
+            <div class="know-body">
+              <p>
+                Humans are notoriously bad at picking high-entropy passwords. Using common words, predictable
+                patterns, or substituting letters with numbers (e.g. <code>P@ssw0rd!</code>) makes brute-force attacks
+                feasible.
+              </p>
+              <h4>What is Diceware &amp; Wordlist Entropy?</h4>
+              <p>
+                ShardsCrypt includes the <strong>EFF Large Wordlist</strong> containing exactly <strong>7,776
+                  words</strong>
+                (each word corresponds to a 5-digit roll of a 6-sided die: \(6^5 = 7,776\)).
+              </p>
+              <p>
+                Each word chosen uniformly at random yields:
+                \[ \log_2(7776) \approx 12.9248\text{ bits of entropy} \]
+                When you generate an <strong>8-word passphrase</strong> (e.g.
+                <code>santa-vocalize-ritzy-fifty-hungry-diligence-detest-wrecker</code>):
+                \[ 8 \times 12.9248 \approx 103.4\text{ bits of true entropy} \]
+              </p>
+              <h4>Why 103 bits of entropy + scrypt is unbreakable</h4>
+              <p>
+                A keyspace of \(2^{103.4}\) exceeds \(1.4 \times 10^{31}\) possible passphrases. Combined with
+                <strong>scrypt</strong> (which requires substantial RAM and computation per attempt), an attacker with a
+                billion guesses per second would need over 400 trillion years to exhaust the keyspace.
+              </p>
+              <h4>True Randomness via CSPRNG</h4>
+              <p>
+                The generator uses Python's <code>secrets</code> module (CSPRNG via the operating system's kernel
+                entropy pool:
+                <code>BCryptGenRandom</code> on Windows / <code>getrandom</code> on Linux) with zero modulo bias,
+                ensuring no word is favored.
+              </p>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>Direct Filesystem Output vs Browser Downloads</summary>
+            <div class="know-body">
+              <p>
+                Traditional web applications running in remote clouds cannot access your local drives, forcing you to
+                download
+                every output as a zip file and manually extract it to where you need it.
+              </p>
+              <p>
+                Because ShardsCrypt runs <strong>locally on your own machine</strong>, it bridges the web UI to your
+                local system:
+              </p>
+              <ul>
+                <li><strong>Native OS Folder Picker:</strong> Clicking <em>Browse</em> invokes your operating system's
+                  native folder dialog (via <code>tkinter</code>/Win32) without passing through browser sandboxing
+                  restrictions.</li>
+                <li><strong>Zero-Extraction Direct Write:</strong> Python streams the generated <code>.shard</code>
+                  files straight onto your specified local path (external hard drive, USB flash drive, cloud sync
+                  folder), saving disk wear and eliminating zip extraction friction.</li>
+              </ul>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>Why is there no password recovery?</summary>
+            <div class="know-body">
+              <p>
+                By design. ShardsCrypt is a <em>zero-knowledge</em> tool: it stores
+                nothing about your password. The AES key is derived from the password
+                and immediately used; it is never persisted.
+              </p>
+              <p>
+                If you forget the password, the file is gone. This is the correct
+                security trade-off for a file vault — if password recovery were possible,
+                so would be an attacker's recovery.
+              </p>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>Security model: what an attacker sees</summary>
+            <div class="know-body">
+              <p>
+                Suppose an adversary intercepts or steals <em>fewer than k</em> shards.
+                They see:
+              </p>
+              <ul>
+                <li>Opaque ciphertext blocks — AES-256-GCM encrypted.</li>
+                <li>Public structural header: fragment index, \(k\), \(m\), and a random 16-character
+                  <code>file_id</code>.
+                </li>
+                <li>A scrypt salt and base nonce (not secret, but cryptographically useless without the key).</li>
+              </ul>
+              <p>
+                <strong>What they CANNOT see:</strong>
+              </p>
+              <ul>
+                <li><strong>No file name:</strong> Encrypted inside the AEAD payload.</li>
+                <li><strong>No plaintext hash:</strong> No fingerprinting against known files or dictionaries.</li>
+                <li><strong>No file contents:</strong> Under \(k\) shards, erasure decoding is mathematically
+                  impossible, and without the password, the AES-GCM ciphertext is computationally indistinguishable from
+                  random bytes.</li>
+              </ul>
+              <p>
+                <strong>Threat model caveats:</strong> ShardsCrypt is a local tool. It does
+                not protect against an attacker who can observe your screen, keylog your
+                password, or compromise this machine at runtime. It protects <em>stored</em>
+                data at rest across multiple untrusted storage locations.
+              </p>
+            </div>
+          </details>
+
+          <details class="know-panel">
+            <summary>Practical recommendations</summary>
+            <div class="know-body">
+              <h4>Personal archival (documents, keys)</h4>
+              <p>k=3, parity=2 (m=5). Keep 5 shards across 3 drives + 2 cloud accounts.
+                Lose any 2 and still recover.</p>
+              <h4>Team / organisation</h4>
+              <p>k=5, parity=3 (m=8). Distribute across 8 people or locations. Any 5 suffice.</p>
+              <h4>High redundancy / long-term cold storage</h4>
+              <p>k=10, parity=6 (m=16). 60 % fragment survival rate; tolerant of significant
+                media decay over decades.</p>
+              <h4>Quick personal backup (single machine)</h4>
+              <p>k=2, parity=1 (m=3). Store on two external drives + one cloud. Minimal overhead.</p>
+              <h4>Password advice</h4>
+              <p>Use a passphrase of 4+ random words (diceware). Write it on paper and store
+                it separately from the shards. The encryption is only as strong as your password.</p>
+            </div>
+          </details>
+
+        </div>
+      </section>
+
+      <!-- ───────────── ABOUT ───────────── -->
+      <section class="tab-panel" id="tab-about" role="tabpanel">
+        <div class="content">
+
+          <div class="static-section">
+            <h2>About ShardsCrypt</h2>
+            <p>
+              ShardsCrypt is a local-only file vault that combines strong encryption with
+              erasure coding. It runs entirely on your machine — no data leaves your
+              computer unless you intentionally move the generated shard files.
+            </p>
+            <p>
+              The core idea: encrypt first (so an attacker with any number of shards sees
+              only ciphertext), then split (so you can tolerate losing some shards and still
+              recover the file). The two protections are independent and complementary.
+            </p>
+
+            <h3>How it works</h3>
+            <p>
+              1. Your file is streamed in 1 MB chunks without memory spikes.<br>
+              2. A random 256-bit salt is generated. Your password + salt → 256-bit AES key
+              (via scrypt). You can also generate an 8-word cryptographically secure passphrase
+              (103+ bits of entropy) from the included EFF 7,776-wordlist.<br>
+              3. <strong>Two-Tier Metadata:</strong> The file name and size are encrypted inside the AES-256-GCM
+              payload. Only non-sensitive structural headers (index, k, m, random <code>file_id</code>, salt, nonce)
+              remain public for password-free auto-repair.<br>
+              4. Each 1 MB chunk is encrypted with AES-256-GCM and erasure-coded into <em>m</em> fragments via zfec
+              (Reed-Solomon over GF(2⁸)).<br>
+              5. <strong>Zero Plaintext Hashes:</strong> No plaintext SHA-256 is exposed. AEAD tags mathematically
+              authenticate
+              integrity on decryption.<br>
+              6. <strong>Direct Disk Output:</strong> Shards are written <em>directly to your selected destination
+                folder</em>
+              or downloaded as a zip archive.
+            </p>
+
+            <h3>Tech stack &amp; Features</h3>
+            <p>
+              <span class="tech-pill">Python 3.10+</span>
+              <span class="tech-pill">Flask</span>
+              <span class="tech-pill">zfec (Reed-Solomon)</span>
+              <span class="tech-pill">AES-256-GCM (AEAD)</span>
+              <span class="tech-pill">scrypt (Memory-Hard)</span>
+              <span class="tech-pill">1 MB Chunked Streaming</span>
+              <span class="tech-pill">Two-Tier Header Privacy</span>
+              <span class="tech-pill">CSPRNG Diceware</span>
+              <span class="tech-pill">Direct Disk Output</span>
+              <span class="tech-pill">Native OS Dialog</span>
+              <span class="tech-pill">Zero Plaintext Leaks</span>
+              <span class="tech-pill">Vanilla JS</span>
+            </p>
+
+            <h3>Design principles</h3>
+            <ul
+              style="padding-left:1.3rem; margin-top:0.4rem; color:var(--ink-dim); font-size:0.88rem; line-height:1.7">
+              <li>Zero knowledge — no passwords or keys ever stored.</li>
+              <li>No metadata leaks — file names and sizes encrypted; no plaintext checksums.</li>
+              <li>Chunked streaming — safely processes multi-gigabyte files with minimal RAM.</li>
+              <li>Cryptographically secure passphrase generation from 7,776-wordlist (~103 bits entropy).</li>
+              <li>Direct local destination folder writing with native OS picker.</li>
+              <li>No external dependencies for the UI (pure CSS + vanilla JS).</li>
+              <li>No network calls from the app itself (runs strictly local).</li>
+              <li>Every fragment is self-describing — no separate manifest file needed.</li>
+              <li>Repair works without the password (erasure coding is password-free).</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ───────────── CREDITS & TECHNOLOGIES ───────────── -->
+      <section class="tab-panel" id="tab-credits" role="tabpanel">
+        <div class="content">
+
+          <div class="static-section">
+            <h2>Credits &amp; Open-Source Technologies</h2>
+            <p>
+              ShardsCrypt is built on the shoulders of giants — pioneering cryptographic research, robust open-source
+              libraries, and digital civil liberties advocates. We gratefully acknowledge and credit the following
+              projects and teams:
+            </p>
+
+            <!-- zfec -->
+            <div class="credit-card">
+              <h4><svg class="icon">
+                  <use href="#icon-shards" />
+                </svg> zfec &amp; Tahoe-LAFS (Forward Error Correction)</h4>
+              <p>
+                Provides fast, robust Reed-Solomon erasure coding over GF(2⁸) based on Luigi Rizzo's seminal FEC
+                algorithms and maintained by Zooko Wilcox-O'Hearn and the Tahoe-LAFS team.
+              </p>
+              <p class="credit-attribution">
+                <strong>Attribution Notice:</strong> This product uses the <a href="https://github.com/tahoe-lafs/zfec"
+                  target="_blank" rel="noopener noreferrer">zfec library</a> for mathematical erasure coding, licensed
+                under <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html" target="_blank"
+                  rel="noopener noreferrer">GPLv2+</a> and TGPPL. ShardsCrypt is an independent implementation and is
+                not
+                affiliated with, sponsored by, or certified by the zfec maintainers or Tahoe-LAFS project.
+              </p>
+            </div>
+
+            <!-- EFF -->
+            <div class="credit-card">
+              <h4><svg class="icon">
+                  <use href="#icon-dices" />
+                </svg> Electronic Frontier Foundation (EFF)</h4>
+              <p>
+                Provides the 7,776-word Diceware Passphrase List used by ShardsCrypt's CSPRNG generator, enabling
+                memorizable passphrases with over 103 bits of cryptographic entropy.
+              </p>
+              <p class="credit-attribution">
+                <strong>Attribution Notice:</strong> Includes the unmodified <a href="https://www.eff.org/dice"
+                  target="_blank" rel="noopener noreferrer">EFF Large Wordlist</a> created by the <a
+                  href="https://www.eff.org/" target="_blank" rel="noopener noreferrer">Electronic Frontier Foundation
+                  (EFF)</a>, licensed under the <a href="https://creativecommons.org/licenses/by/3.0/us/"
+                  target="_blank" rel="noopener noreferrer">Creative Commons Attribution 3.0 United States (CC-BY 3.0
+                  US) License</a>. ShardsCrypt is an independent project and is not sponsored, endorsed, certified, or
+                affiliated with the Electronic Frontier Foundation.
+              </p>
+            </div>
+
+            <!-- Cryptography -->
+            <div class="credit-card">
+              <h4><svg class="icon">
+                  <use href="#icon-lock" />
+                </svg> Python Cryptographic Authority (pyca/cryptography)</h4>
+              <p>
+                Powers ShardsCrypt's authenticated Galois/Counter Mode encryption (AES-256-GCM), scrypt memory-hard key
+                derivation, and OS kernel CSPRNG entropy.
+              </p>
+              <p class="credit-attribution">
+                <strong>Attribution Notice:</strong> Utilizes <a href="https://github.com/pyca/cryptography"
+                  target="_blank" rel="noopener noreferrer">pyca/cryptography</a> under dual <a
+                  href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache
+                  2.0</a> / <a href="https://opensource.org/licenses/BSD-3-Clause" target="_blank"
+                  rel="noopener noreferrer">BSD-3-Clause</a> licensing. Not affiliated with or endorsed by pyca.
+              </p>
+            </div>
+
+            <!-- Flask -->
+            <div class="credit-card">
+              <h4><svg class="icon">
+                  <use href="#icon-award" />
+                </svg> Pallets Projects (Flask &amp; Werkzeug)</h4>
+              <p>
+                Lightweight, secure WSGI web application framework and HTTP utilities powering the local offline user
+                interface.
+              </p>
+              <p class="credit-attribution">
+                <strong>Attribution Notice:</strong> Built with <a href="https://flask.palletsprojects.com/"
+                  target="_blank" rel="noopener noreferrer">Flask</a>, a Pallets project licensed under <a
+                  href="https://opensource.org/licenses/BSD-3-Clause" target="_blank"
+                  rel="noopener noreferrer">BSD-3-Clause</a>.
+              </p>
+            </div>
+
+            <!-- Lucide / Feather -->
+            <div class="credit-card">
+              <h4><svg class="icon">
+                  <use href="#icon-file" />
+                </svg> Feather &amp; Lucide Icons</h4>
+              <p>
+                Crisp, accessible vector iconography adapted for local offline embedding. Licensed under <a
+                  href="https://lucide.dev/license" target="_blank" rel="noopener noreferrer">ISC / MIT License</a>.
+              </p>
+            </div>
+          </div>
+
+          <!-- ── Legal & Compliance Section ── -->
+          <div class="static-section">
+            <h2><svg class="icon" style="color:#f59e0b;">
+                <use href="#icon-scale" />
+              </svg> Legal, Compliance &amp; Regulatory Disclaimers</h2>
+
+            <div class="legal-callout">
+              <h3>Local Utility &amp; Anti-Hosting Notice</h3>
+              <p>
+                <strong>ShardsCrypt is strictly a client-side personal cryptographic utility and mathematical file
+                  partitioner.</strong>
+                It does <strong>NOT</strong> host, store, index, route, synchronize, stream, or distribute media, files,
+                or fragments.
+                All operations (encryption, erasure coding, decryption, and repair) occur 100% locally and ephemerally
+                in-memory on your personal machine (<code>127.0.0.1</code>).
+                The authors and maintainers operate no servers, collect no telemetry, maintain no user database, and
+                possess zero technical capacity to view, access, intercept, or restore any processed content.
+              </p>
+            </div>
+
+            <div class="legal-callout">
+              <h3>User Responsibility &amp; Compliance with Applicable Laws</h3>
+              <p>
+                Users retain sole and exclusive custody, control, and legal responsibility for any files, data, or media
+                processed, encrypted, or fragmented with this software.
+                Users are solely responsible for ensuring that their possession and handling of all processed data fully
+                comply with all applicable local, national, and international laws, intellectual property and copyright
+                statutes, and third-party terms of service.
+                The authors and contributors expressly disclaim any liability for improper, unauthorized, or unlawful
+                use of this software.
+              </p>
+            </div>
+
+            <div class="legal-callout">
+              <h3>Dual-Use &amp; Export Control Compliance (U.S. EAR &amp; EU Regulations)</h3>
+              <p>
+                ShardsCrypt incorporates standard, publicly available symmetric cryptography (AES-256) and public
+                mathematical forward error correction algorithms.
+                This software is published freely and openly as public research and personal data backup tooling under
+                publicly available open-source exemptions (including U.S. Export Administration Regulations <strong>15
+                  C.F.R. § 742.15(b)</strong> and European Union Dual-Use Regulation <strong>(EU) 2021/821</strong>).
+                Users are independently responsible for ensuring that downloading, possessing, or utilizing
+                cryptographic software is lawful within their respective national jurisdictions.
+              </p>
+            </div>
+
+            <div class="legal-callout">
+              <h3>Zero-Knowledge Architecture &amp; Absolute Limitation of Liability</h3>
+              <p>
+                By mathematical design, <strong>there is no password recovery, master key, escrow mechanism, or
+                  administrative override</strong>.
+                If a passphrase is forgotten or lost, or if more than <em>parity</em> shards are destroyed, decryption
+                and reconstruction are mathematically impossible.
+              </p>
+              <div class="legal-caps">
+                DISCLAIMER OF WARRANTY: THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+                IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+                PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS, CONTRIBUTORS, OR COPYRIGHT HOLDERS BE
+                LIABLE FOR ANY CLAIM, DAMAGES, LOSS OF DATA, CORRUPTION, INABILITY TO DECRYPT, LOST SHARDS, OR OTHER
+                LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION
+                WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ───────────── CONTACTS ───────────── -->
+      <section class="tab-panel" id="tab-contacts" role="tabpanel">
+        <div class="content">
+
+          <div class="contact-card">
+            <span class="contact-icon"><svg class="icon">
+                <use href="#icon-github" />
+              </svg></span>
+            <div>
+              <div class="contact-title">GitHub</div>
+              <div class="contact-sub">
+                Source code, issues, and contributions —
+                <a href="https://github.com/Nishant7Adhikari/ShardsCrypt" target="_blank" rel="noopener noreferrer">
+                  github.com/your-username/shardscrypt
+                </a>
+                (not linked/public yet)
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-icon"><svg class="icon">
+                <use href="#icon-mail" />
+              </svg></span>
+            <div>
+              <div class="contact-title">Email</div>
+              <div class="contact-sub">
+                For bug reports or security disclosures:
+                <a href="mailto:nishant060211@gmail.com">nishant060211@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-card">
+            <span class="contact-icon"><svg class="icon">
+                <use href="#icon-lock" />
+              </svg></span>
+            <div>
+              <div class="contact-title">Security disclosures</div>
+              <div class="contact-sub">
+                Please report security issues privately via GitHub Security Advisories
+                or email rather than opening a public issue.
+              </div>
+            </div>
+          </div>
+
+          <div class="static-section" style="margin-top:0.5rem">
+            <h2>Contributing</h2>
+            <p>
+              Pull requests are welcome. Please open an issue first to discuss large
+              changes. The project aims to remain dependency-light and local-only.
+            </p>
+            <p>
+              ShardsCrypt is provided as-is, with no warranty. It is a reference
+              implementation and personal tool — perform your own security review
+              before using it for critical data.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- /tab-panels -->
+
+    <!-- ══════════════ FOOTER ══════════════ -->
+    <div class="footer-strip">
+      <span>Runs locally — nothing leaves this machine unless you move the shard files.</span>
+      <span class="warn-text"><svg class="icon" style="color:#f59e0b; vertical-align:-0.15em;">
+          <use href="#icon-alert" />
+        </svg> No password recovery. Forget the password &rarr; file is gone. By design.</span>
+    </div>
+
+  </div><!-- /app -->
+
+  <!-- ══════════════ VANILLA JS ══════════════ -->
+  <script>
+    // ── Tab switching ──────────────────────────────────────────────────────────
+    (function () {
+      const btns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.tab-panel');
+
+      // Restore last-active tab from sessionStorage
+      const saved = sessionStorage.getItem('sv-tab');
+
+      function activate(tabId) {
+        btns.forEach(b => {
+          const on = b.dataset.tab === tabId;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on);
+        });
+        panels.forEach(p => {
+          p.classList.toggle('active', p.id === 'tab-' + tabId);
+        });
+        sessionStorage.setItem('sv-tab', tabId);
+      }
+
+      btns.forEach(btn => {
+        btn.addEventListener('click', () => activate(btn.dataset.tab));
+      });
+
+      // If flash messages exist, stay on whatever tab was active; else restore saved
+      const hasFlash = document.querySelector('.flash');
+      if (!hasFlash && saved) {
+        activate(saved);
+      } else if (hasFlash) {
+        // Stay on default (Protect) unless a different tab was saved
+        // Flash may relate to any tab — keep saved if set
+        if (saved) activate(saved);
+      }
+    })();
+
+    // ── Drag-and-drop zone helper ──────────────────────────────────────────────
+    function setupDropzone(dzId, inputId, nameId, multi) {
+      const dz = document.getElementById(dzId);
+      const input = document.getElementById(inputId);
+      const nameEl = document.getElementById(nameId);
+      if (!dz || !input) return;
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function showNames(files) {
+        if (!files || files.length === 0) return;
+        if (files.length === 1) {
+          nameEl.innerHTML = '<svg class="icon"><use href="#icon-file"/></svg> ' + escapeHtml(files[0].name);
+        } else {
+          nameEl.innerHTML = '<svg class="icon"><use href="#icon-file"/></svg> ' + files.length + ' files selected';
+        }
+        nameEl.classList.add('visible');
+      }
+
+      input.addEventListener('change', () => showNames(input.files));
+
+      dz.addEventListener('dragover', e => {
+        e.preventDefault();
+        dz.classList.add('dragover');
+      });
+
+      dz.addEventListener('dragleave', e => {
+        if (!dz.contains(e.relatedTarget)) dz.classList.remove('dragover');
+      });
+
+      dz.addEventListener('drop', e => {
+        e.preventDefault();
+        dz.classList.remove('dragover');
+        const dt = e.dataTransfer;
+        if (!dt || !dt.files || dt.files.length === 0) return;
+
+        // Assign dropped files to the hidden input via DataTransfer
+        try {
+          const transfer = new DataTransfer();
+          Array.from(dt.files).forEach(f => transfer.items.add(f));
+          input.files = transfer.files;
+          showNames(input.files);
+        } catch (_) {
+          // DataTransfer not writable in some browsers — just show the name
+          showNames(dt.files);
+        }
+      });
+
+      // Keyboard accessibility: Enter/Space triggers click on the zone
+      dz.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          input.click();
+        }
+      });
+    }
+
+    setupDropzone('dz-protect', 'file-protect', 'dz-protect-name', false);
+    setupDropzone('dz-recover', 'file-recover', 'dz-recover-name', true);
+    setupDropzone('dz-repair', 'file-repair', 'dz-repair-name', true);
+
+    // ── Protect: live shard summary ────────────────────────────────────────────
+    (function () {
+      const kInput = document.getElementById('k-val');
+      const pInput = document.getElementById('parity-val');
+      const summary = document.getElementById('shard-summary');
+      if (!kInput || !pInput || !summary) return;
+
+      function update() {
+        const k = Math.max(1, parseInt(kInput.value, 10) || 1);
+        const p = Math.max(0, parseInt(pInput.value, 10) || 0);
+        const m = k + p;
+        const overhead = (m / k).toFixed(2).replace(/\.?0+$/, '');
+        let warn = '';
+        if (p === 0) warn = ' <span style="color:#f59e0b;"><svg class="icon" style="vertical-align:-0.15em;"><use href="#icon-alert"/></svg> Zero parity — no redundancy at all!</span>';
+        summary.innerHTML =
+          `With k=<strong>${k}</strong> and parity=<strong>${p}</strong> you get ` +
+          `<strong>${m}</strong> fragment files. ` +
+          `Any <strong>${k}</strong> of them rebuild the original. ` +
+          `Storage overhead: <strong>×${overhead}</strong>.${warn}`;
+      }
+
+      kInput.addEventListener('input', update);
+      pInput.addEventListener('input', update);
+      update();
+    })();
+
+    // ── Protect: secure password generator & autofill ───────────────────────────
+    (function () {
+      const genBtn = document.getElementById('btn-gen-pass');
+      const copyBtn = document.getElementById('btn-copy-pass');
+      const autofillBtn = document.getElementById('btn-autofill-pass');
+      const displayBox = document.getElementById('gen-pass-display');
+      const passText = document.getElementById('gen-pass-text');
+      const entropySpan = document.getElementById('gen-pass-entropy');
+      const pwInput = document.getElementById('pw-protect');
+      const confirmInput = document.getElementById('pw-confirm');
+
+      let currentPassphrase = '';
+
+      async function generate() {
+        genBtn.disabled = true;
+        genBtn.textContent = 'Generating...';
+        try {
+          const res = await fetch('/generate-passphrase', { method: 'POST' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.success && data.passphrase) {
+              currentPassphrase = data.passphrase;
+              passText.textContent = data.passphrase;
+              if (entropySpan && data.entropy_bits) {
+                entropySpan.textContent = `~${data.entropy_bits} bits entropy (${data.words} words)`;
+              }
+              displayBox.style.display = 'block';
+            }
+          } else {
+            alert('Failed generating passphrase from wordlist.');
+          }
+        } catch (err) {
+          console.error(err);
+        } finally {
+          genBtn.disabled = false;
+          genBtn.innerHTML = '<svg class="icon"><use href="#icon-dices"/></svg> Generate Passphrase';
+        }
+      }
+
+      if (genBtn) genBtn.addEventListener('click', generate);
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', async () => {
+          if (!currentPassphrase) {
+            await generate();
+          }
+          if (currentPassphrase) {
+            navigator.clipboard.writeText(currentPassphrase).then(() => {
+              copyBtn.innerHTML = '<svg class="icon"><use href="#icon-check"/></svg> Copied!';
+              setTimeout(() => { copyBtn.innerHTML = '<svg class="icon"><use href="#icon-copy"/></svg> Copy'; }, 1800);
+            }).catch(err => {
+              console.error('Clipboard copy failed:', err);
+            });
+          }
+        });
+      }
+
+      if (autofillBtn) {
+        autofillBtn.addEventListener('click', async () => {
+          if (!currentPassphrase) {
+            await generate();
+          }
+          if (currentPassphrase) {
+            if (pwInput) pwInput.value = currentPassphrase;
+            if (confirmInput) confirmInput.value = currentPassphrase;
+            autofillBtn.innerHTML = '<svg class="icon"><use href="#icon-check"/></svg> Filled!';
+            setTimeout(() => { autofillBtn.innerHTML = '<svg class="icon"><use href="#icon-sparkles"/></svg> Autofill'; }, 1800);
+          }
+        });
+      }
+    })();
+
+    // ── Protect: destination folder picker & browse ─────────────────────────────
+    (function () {
+      const browseBtn = document.getElementById('dest-browse-btn');
+      const input = document.getElementById('dest-folder-input');
+      if (!browseBtn || !input) return;
+
+      browseBtn.addEventListener('click', async () => {
+        browseBtn.disabled = true;
+        browseBtn.textContent = 'Opening dialog...';
+        try {
+          const res = await fetch('/select-folder', { method: 'POST' });
+          if (res.ok) {
+            const data = await res.json();
+            if (data.success && data.path) {
+              input.value = data.path;
+            }
+          } else {
+            console.error('Folder selection failed:', await res.text());
+          }
+        } catch (err) {
+          console.error('Error invoking folder dialog:', err);
+        } finally {
+          browseBtn.disabled = false;
+          browseBtn.innerHTML = '<svg class="icon"><use href="#icon-folder"/></svg> Browse...';
+        }
+      });
+    })();
+
+    // ── Repair: auto-detect / manual toggle ───────────────────────────────────
+    (function () {
+      const toggle = document.getElementById('auto-detect-toggle');
+      const manualBtn = document.getElementById('manual-toggle-btn');
+      const manualArea = document.getElementById('manual-fields');
+      const hidden = document.getElementById('auto-detect-hidden');
+      const hint = document.getElementById('repair-mode-hint');
+      const manualInput = document.getElementById('missing-indexes');
+      if (!toggle || !manualArea || !hidden) return;
+
+      function sync() {
+        const auto = toggle.checked;
+        hidden.value = auto ? '1' : '0';
+        manualArea.classList.toggle('visible', !auto);
+        manualBtn.textContent = auto ? 'Manual' : 'Auto';
+        if (manualInput) manualInput.required = !auto;
+        hint.textContent = auto
+          ? 'The server will compare the uploaded shard indexes against the full set and automatically figure out which are missing.'
+          : 'Enter the fragment numbers (0-based) that are missing, separated by commas.';
+      }
+
+      toggle.addEventListener('change', sync);
+      manualBtn.addEventListener('click', () => {
+        toggle.checked = !toggle.checked;
+        sync();
+      });
+      sync();
+    })();
+  </script>
+</body>
+
+</html>
